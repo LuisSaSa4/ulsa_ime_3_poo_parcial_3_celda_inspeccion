@@ -41,12 +41,13 @@ int main() {
         celda.procesar(pieza);
     }
 
-    // Crear el reporte esperado
-    ReporteTurno esperado(6, 6, {
+        // Crear el reporte esperado, incluyendo el Inspector de Dureza
+    ReporteTurno esperado(1, 11, {
         {"B-01", 2},
         {"L-01", 2},
         {"T-01", 2},
-        {"V-01", 2}
+        {"V-01", 2},
+        {"Z-01", 8}
     });
 
     // Mostrar reporte final
