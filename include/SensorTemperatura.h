@@ -12,7 +12,13 @@ public:
 
     bool inspeccionar(const Pieza& pieza) const override;
 
+
     const std::string& descripcion() const override;
+
+     bool inspeccionar(const Pieza& pieza) const override;
+
+     const std::string& descripcion() const override;
+
 };
 
 }  // namespace calidad
