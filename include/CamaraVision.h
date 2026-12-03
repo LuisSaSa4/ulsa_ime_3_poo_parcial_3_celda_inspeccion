@@ -1,17 +1,41 @@
 #pragma once
 
 #include "Dispositivo.h"
+#include "CriterioInspeccion.h"
 
-namespace calidad {
+#include <memory>
+#include <string>
 
-class CamaraVision final : public Dispositivo {
+namespace calidad
+{
 
-public:
-    explicit CamaraVision(const std::string& id);
+    class CamaraVision final : public Dispositivo
+    {
+    private:
 
-    bool inspeccionar(const Pieza& pieza) const override;
+        std::unique_ptr<CriterioInspeccion> criterio_;
 
-    const std::string& descripcion() const override;
-};
+    public:
 
-} // namespace calidad
+        // Constructor
+        explicit CamaraVision(const std::string& id);
+
+        // Constructor copia ID nuevo
+        CamaraVision(
+            const CamaraVision& otra,
+            const std::string& nuevoId
+        );
+
+        // Inspección
+        bool inspeccionar(const Pieza& pieza) const override;
+
+        // Descripción
+        const std::string& descripcion() const override;
+
+        // Clonación
+        std::unique_ptr<Dispositivo> clonar(
+            const std::string& nuevoId
+        ) const override;
+    };
+
+}

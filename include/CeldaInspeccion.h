@@ -10,14 +10,14 @@ namespace calidad {
 
 class CeldaInspeccion {
 private:
-    std::vector<Dispositivo*> dispositivos_;  // agregación: la celda no es dueña
-    ReporteTurno reporte_;                    // composición: vive y muere con la celda
+std::vector<Dispositivo*> dispositivos_;  // agregación: la celda no es dueña
+ReporteTurno reporte_;                    // composición: vive y muere con la celda
 
 public:
-    void agregarDispositivo(Dispositivo* d);
-    void iniciarTurno();
-    bool procesar(const Pieza& pieza);
-    const ReporteTurno& reporte() const;
+void agregarDispositivo(Dispositivo* d);
+void iniciarTurno();
+bool procesar(const Pieza& pieza);
+const ReporteTurno& reporte() const;
 };
 
 }  // namespace calidad
