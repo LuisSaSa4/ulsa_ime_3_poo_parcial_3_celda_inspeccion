@@ -13,7 +13,7 @@ namespace calidad
     {
     private:
 
-        // Almacena los dispositivos originales
+        // Almacenar dispositivos originales
         std::unordered_map<
             std::string,
             std::unique_ptr<Dispositivo>
@@ -21,13 +21,13 @@ namespace calidad
 
     public:
 
-        // Registrar un prototipo
+        // Registrar prototipo
         bool registrar(
             const std::string& clave,
             std::unique_ptr<Dispositivo> prototipo
         );
 
-        // Crear una copia del prototipo
+        // Crear copia prototipo
         std::unique_ptr<Dispositivo> crear(
             const std::string& clave,
             const std::string& nuevoId
