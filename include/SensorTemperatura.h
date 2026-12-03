@@ -2,17 +2,42 @@
 #pragma once
 
 #include "Dispositivo.h"
+#include "CriterioInspeccion.h"
 
-namespace calidad {
+#include <memory>
+#include <string>
 
-class SensorTemperatura final : public Dispositivo {
+namespace calidad
+{
 
-public:
-    explicit SensorTemperatura(const std::string& id);
+    class SensorTemperatura final : public Dispositivo
+    {
+    private:
 
-    bool inspeccionar(const Pieza& pieza) const override;
+        std::unique_ptr<CriterioInspeccion> criterio_;
 
-    const std::string& descripcion() const override;
-};
+    public:
 
-}  // namespace calidad
+        // Constructor
+        explicit SensorTemperatura(const std::string& id);
+
+       
+        SensorTemperatura(
+            const SensorTemperatura& otro,
+            const std::string& nuevoId
+        );
+
+       
+        bool inspeccionar(const Pieza& pieza) const override;
+
+     
+        const std::string& descripcion() const override;
+
+    
+        
+        std::unique_ptr<Dispositivo> clonar(
+            const std::string& nuevoId
+        ) const override;
+    };
+
+}

@@ -1,20 +1,50 @@
 
 #include "SensorTemperatura.h"
 
-namespace calidad {
+namespace calidad
+{
 
-SensorTemperatura::SensorTemperatura(const std::string& id)
-    : Dispositivo(id) {
+
+    SensorTemperatura::SensorTemperatura(const std::string& id)
+        : Dispositivo(id),
+          criterio_(std::make_unique<CriterioTemperatura>())
+    {
+    }
+
+
+   
+    SensorTemperatura::SensorTemperatura(
+        const SensorTemperatura& otro,
+        const std::string& nuevoId
+    )
+        : Dispositivo(otro, nuevoId),
+          criterio_(otro.criterio_->clonar())
+    {
+    }
+
+
+    
+    bool SensorTemperatura::inspeccionar(const Pieza& pieza) const
+{
+    return criterio_->evaluar(pieza);
 }
 
-bool SensorTemperatura::inspeccionar(const Pieza& pieza) const {
-    return pieza.temperatura() >= 20.0 &&
-           pieza.temperatura() <= 35.0;
+
+ 
+    const std::string& SensorTemperatura::descripcion() const
+    {
+        static const std::string texto = "Sensor de temperatura";
+        return texto;
+    }
+
+
+    
+    std::unique_ptr<Dispositivo> SensorTemperatura::clonar(
+        const std::string& nuevoId
+    ) const
+    {
+        return std::make_unique<SensorTemperatura>(*this, nuevoId);
+    }
+
 }
 
-const std::string& SensorTemperatura::descripcion() const {
-    static const std::string nombre = "Sensor de temperatura";
-    return nombre;
-}
-
-}  // namespace calidad
