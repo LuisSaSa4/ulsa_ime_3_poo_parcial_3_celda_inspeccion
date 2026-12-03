@@ -24,11 +24,9 @@ namespace calidad
 
     // Inspeccion de pieza  
     bool CamaraVision::inspeccionar(const Pieza& pieza) const
-    {
-        return criterio->evaluar(
-            static_cast<double>(pieza.defectos())
-        );
-    }
+{
+    return criterio_->evaluar(pieza);
+}
 
 
     // Descripción
