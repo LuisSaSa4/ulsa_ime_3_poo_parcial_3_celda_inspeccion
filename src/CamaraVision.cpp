@@ -22,7 +22,7 @@ namespace calidad
     }
 
 
-    // Inspeccionar pieza
+    // Inspeccion de pieza  
     bool CamaraVision::inspeccionar(const Pieza& pieza) const
     {
         return criterio->evaluar(
@@ -35,11 +35,11 @@ namespace calidad
     const std::string& CamaraVision::descripcion() const
     {
         static const std::string texto = "Camara de vision";
-        return texto
+        return texto;
     }
 
 
-    // Clonar cámara
+    // Clon de la cámara
     std::unique_ptr<Dispositivo> CamaraVision::clonar(
         const std::string& nuevoId
     ) const
