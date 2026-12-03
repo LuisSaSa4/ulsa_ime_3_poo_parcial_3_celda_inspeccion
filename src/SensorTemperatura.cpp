@@ -25,9 +25,9 @@ namespace calidad
 
     
     bool SensorTemperatura::inspeccionar(const Pieza& pieza) const
-    {
-        return criterio_->evaluar(pieza.temperatura());
-    }
+{
+    return criterio_->evaluar(pieza);
+}
 
 
  
