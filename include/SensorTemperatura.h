@@ -12,6 +12,10 @@ public:
 
     bool inspeccionar(const Pieza& pieza) const override;
 
+    SensorTemperatura(
+            const SensorTemperatura& otro,
+            const std::string& nuevoId
+
 
     const std::string& descripcion() const override;
 
