@@ -23,11 +23,10 @@ namespace calidad
 
 
     // Inspeccionar una pieza
-    bool InspectorDureza::inspeccionar(const Pieza& pieza) const
-    {
-        return criterio_->evaluar(pieza.dureza());
-    }
-
+  bool InspectorDureza::inspeccionar(const Pieza& pieza) const
+{
+    return criterio_->evaluar(pieza);
+}
 
     // Descripción
     const std::string& InspectorDureza::descripcion() const
