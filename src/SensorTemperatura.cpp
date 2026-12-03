@@ -17,4 +17,11 @@ const std::string& SensorTemperatura::descripcion() const {
     return nombre;
 }
 
+std::unique_ptr<Dispositivo> SensorTemperatura::clonar(
+        const std::string& nuevoId
+    ) const
+    {
+        return std::make_unique<SensorTemperatura>(*this, nuevoId);
+    }
+
 }  // namespace calidad
