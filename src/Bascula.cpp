@@ -32,7 +32,7 @@ namespace calidad
         pieza.dureza(),
         pieza.poder()
     );
-        return criterio->evaluar(pieza);
+        return criterio->evaluar(piezaMedida);
     }
 
     // descripcion
