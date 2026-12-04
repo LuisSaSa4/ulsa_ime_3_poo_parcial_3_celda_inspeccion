@@ -17,7 +17,7 @@ namespace calidad
         const std::string& nuevoId
     )
         : Dispositivo(otra, nuevoId),
-          criterio_(otra.criterio->clonar())
+  criterio_(otra.criterio_->clonar())
     {
     }
 
