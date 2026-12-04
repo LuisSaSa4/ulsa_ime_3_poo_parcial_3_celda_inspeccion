@@ -1,5 +1,6 @@
 #include <iostream>
-#include <map>
+#include <vector>
+#include <memory>
 
 #include "Bascula.h"
 #include "CalibradorLaser.h"
@@ -10,38 +11,50 @@
 #include "ReporteTurno.h"
 #include "InspectorDureza.h"
 
-int main() {
+int main() 
+{
     using namespace calidad;
 
-    // Crear los dispositivos
-    Bascula bascula("B-01");
-    CalibradorLaser laser("L-01");
-    SensorTemperatura temperatura("T-01");
-    CamaraVision camara("V-01");
-    InspectorDureza dureza("Z-01");
-
-    // Crear la celda de inspeccion
     CeldaInspeccion celda;
 
-    // Agregar dispositivos a la celda
-    celda.agregarDispositivo(&bascula);
-    celda.agregarDispositivo(&laser);
-    celda.agregarDispositivo(&temperatura);
-    celda.agregarDispositivo(&camara);
-      celda.agregarDispositivo(&dureza);
+    celda.registrarPrototipo("Bascula", std::make_unique<Bascula>("PROTOTIPO-B"));
 
-    // Iniciar turno y calibrar dispositivos
+    celda.registrarPrototipo("CalibradorLaser", std::make_unique<CalibradorLaser>("PROTOTIPO-L"));
+
+    celda.registrarPrototipo("SensorTemperatura", std::make_unique<SensorTemperatura>("PROTOTIPO-T"));
+
+    celda.registrarPrototipo("CamaraVision", std::make_unique<CamaraVision>("PROTOTIPO-V"));
+
+    celda.registrarPrototipo("InspectorDureza", std::make_unique<InspectorDureza>("PROTOTIPO-Z"));
+
+    // crear dispositivos a partir de los prototipos
+    std::vector<std::unique_ptr<Dispositivo>> dispositivos;
+
+    dispositivos.push_back(celda.crearDispositivo("Bascula", "B-01"));
+    dispositivos.push_back(celda.crearDispositivo("CalibradorLaser", "L-01"));
+    dispositivos.push_back(celda.crearDispositivo("SensorTemperatura", "T-01"));
+    dispositivos.push_back(celda.crearDispositivo("CamaraVision", "V-01"));
+    dispositivos.push_back(celda.crearDispositivo("InspectorDureza", "Z-01"));
+
+    // agregar dispositivos creados a la celda
+    for (const auto& dispositivo : dispositivos) 
+    {
+        if (dispositivo != nullptr) 
+        {
+            celda.agregarDispositivo(dispositivo.get());
+        }
+    }
+
     celda.iniciarTurno();
 
-    // Obtener las piezas del turno
     std::vector<Pieza> piezas = piezasDelTurno();
 
-    // Inspeccionar todas las piezas
-    for (const Pieza& pieza : piezas) {
+    for (const Pieza& pieza : piezas) 
+    {
         celda.procesar(pieza);
     }
 
-        // Crear el reporte esperado, incluyendo el Inspector de Dureza
+    // crear el reporte esperado
     ReporteTurno esperado(1, 11, {
         {"B-01", 2},
         {"L-01", 2},
@@ -50,14 +63,16 @@ int main() {
         {"Z-01", 8}
     });
 
-    // Mostrar reporte final
+    // mostrar reporte final
     std::cout << "\n=== REPORTE FINAL ===\n";
     std::cout << celda.reporte();
 
-    // Comparar reporte real con reporte esperado
-    if (celda.reporte() == esperado) {
+    // Comparar reportes
+    if (celda.reporte() == esperado) 
+    {
         std::cout << "Reporte correcto\n";
-    } else {
+    } else 
+    {
         std::cout << "Reporte incorrecto\n";
     }
 
