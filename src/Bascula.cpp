@@ -23,8 +23,16 @@ namespace calidad
     // Inspeccionar pieza
     bool Bascula::inspeccionar(const Pieza& pieza) const
     {
-        const double pesoMedido = pieza.peso() + desfase_;
-        return pesoMedido >= 10.0 && pesoMedido <= 15.0;
+          Pieza piezaMedida(
+        pieza.id(),
+        pieza.peso() + desfase_,
+        pieza.largo(),
+        pieza.temperatura(),
+        pieza.defectos(),
+        pieza.dureza(),
+        pieza.poder()
+    );
+        return criterio->evaluar(pieza);
     }
 
     // descripcion
