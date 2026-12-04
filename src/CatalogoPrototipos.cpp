@@ -1,3 +1,4 @@
+
 #include "CatalogoPrototipos.h"
 
 #include <utility>
@@ -16,7 +17,7 @@ namespace calidad
             return false;
         }
 
-        auto resultado = prototipos.emplace(
+        auto resultado = prototipos_.try_emplace(
             clave,
             std::move(prototipo)
         );
@@ -31,7 +32,7 @@ namespace calidad
         const std::string& nuevoId
     ) const
     {
-        auto encontrado = prototipos.find(clave);
+        auto encontrado = prototipos_.find(clave);
 
         if (encontrado == prototipos_.end())
         {
