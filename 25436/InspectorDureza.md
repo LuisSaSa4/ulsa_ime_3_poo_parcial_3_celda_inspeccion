@@ -75,8 +75,10 @@ La verificación se realizó comparando el ReporteTurno generado automáticament
 
 **Dudas que tuviste y cómo las resolviste:**
 
-[Inserta aquí tu respuesta]
+Gestión de copia profunda con std::unique_ptr: Al implementar el método clonar(nuevoId), surgió la duda de cómo copiar InspectorDureza si su atributo criterio_ es un std::unique_ptr<CriterioInspeccion> (que no permite copia directa). Se resolvió creando un constructor especializado InspectorDureza(const InspectorDureza& otro, const std::string& nuevoId) que invoca otro.criterio_->clonar() en su lista de inicialización.
+
+Integración sin modificar CeldaInspeccion: Se revisó cómo CeldaInspeccion gestionaba el ciclo de vida de los dispositivos, confirmando que al registrar un prototipo con registrarPrototipo y delegar la creación a crearDispositivo, la celda únicamente dependía de la interfaz base Dispositivo.
 
 **Errores que encontraste y cómo los corregiste:**
 
-[Inserta aquí tu respuesta]
+Error de compilación por puntero único eliminado (deleted copy constructor): Inicialmente, intentar clonar usando el constructor de copia por defecto fallaba porque std::unique_ptr no es copiable. Se corrigió definiendo explícitamente el constructor con nuevoId que clona polimórficamente el CriterioInspeccion.
