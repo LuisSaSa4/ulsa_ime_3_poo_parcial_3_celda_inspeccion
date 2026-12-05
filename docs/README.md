@@ -117,7 +117,7 @@ El resultado fue lo esperado al trabajar cada clase de manera consiente y  manej
 
 Diagrama de clases de la solución completa, hecho en draw.io. Guarden la imagen en la raíz del repositorio como `disenio_solucion.jpg`.
 
-![Diagrama de clases](./diseno_prototipo.png)
+![Diagrama de clases](../disenio_solucion.jpg)
 
 ## 6. Documentación individual
 
@@ -221,5 +221,5 @@ Codigo para ejecutar:
 A continuacion se presenta el diagrama que se tomo como referencia para aplicarle los cambios a nuestro codigo original sobre el diseño de prototipos y delegacion que se implementaron en el proyecto:
 
 
-![Diagrama de clases](./disenio_solucion.jpg)
+![Diagrama de clases](../diseno_prototipo.png)
 
