@@ -25,7 +25,7 @@ g++ -Wall -Wextra -std=c++17 -Iinclude src/*.cpp -o celda
 
 Codigo para ejecutar:
 
-.\celda
+.\celda.exe
 
 ## 3. Contrato de `Dispositivo` y `Calibrable`
 
@@ -159,3 +159,67 @@ Tambien principalmenmte en este ultimo parcial aprendimos como funciona el polim
 Creemos que podriamos mejorar en la comunicacion, planeacion y organizacion del proyecto desde el princio de la elevoracion del trabajo ya que esto nos podria permitir avanzar mas rapido en el prceso de desarrollo ya que evitariamos devolvernos pasos atras varias veces de forma inecesaria, este es un problema que ya hemos cometido anetriormente pero seguiremos buscando la forma de mejorar esa parte.
 
 Tambien  en un futuro nos aseguraremos que clases como celda de inspeccion o dispositivo les quede claro a todos los miembros del proyecto desde el inicio del trabajo ya que esto causa inconsistencias en los codigos que realiza cada quien, lo cual provoca que no se puedan implementar de forma adecuada el resto del codigo.
+
+
+## 9. Semestral: prototipos y delegación
+Para el proyecto semestral tomamos el trabajo final del tercer parcial e implementamos en el los temas de diseño de prototipos y Delegacion para de esta forma ampliar la calda de inpeccion de calidad.
+
+**Prototipos**
+
+Utilizamos el patrón Prototipo para crear nuevos dispositivos a partir de objetos previamente registrados en un catálogo, sin tener que construir cada dispositivo desde cero.
+
+La clase Dispositivo declara el método virtual puro clonar(), que permite crear una copia del dispositivo con un nuevo identificador. El catálogo CatalogoPrototipos almacena todos los prototipos mediante std::unique_ptr y permite crear clones a partir de una clave diferente.
+
+Los prototipos pertenecen al catálogo, mientras que los clones son administrados por main mediante un vector std::unique_ptr<Dispositivo>.
+
+Registramos cinco dispositivos como prototipos en CatalogoPrototipos:
+
+1. Bascula
+
+2. CalibradorLaser
+
+3. CamaraVision
+
+4. SensorTemperatura
+
+5. InspectorDureza
+
+
+
+**Delegacion**
+
+
+Utilizamos la delegación para separar las reglas de inspección del funcionamiento de cada dispositivo. La interfaz CriterioInspeccion define el método evaluar() y cada dispositivo utiliza un criterio concreto para determinar si una pieza cumple con sus condiciones.
+
+
+Cada dispositivo utiliza un criterio específico:
+
+1. Bascula delega la evaluación del peso a CriterioPeso.
+
+2. CalibradorLaser delega la evaluación de la longitud a CriterioLongitud.
+
+3. CamaraVision delega la evaluación de los defectos a CriterioDefectos.
+
+4. SensorTemperatura delega la evaluación de la temperatura a CriterioTemperatura.
+
+5. InspectorDureza delega la evaluación de la dureza a CriterioDureza.
+
+Cada dispositivo administra su propio criterio mediante std::unique_ptr<CriterioInspeccion>. Al clonar un dispositivo, también se clona su criterio para mantener copias independientes.
+
+**Conpilacion y ejecucion**
+
+Coddigo para compilar:
+
+g++ -Wall -Wextra -std=c++17 -Iinclude src/*.cpp -o celda
+
+Codigo para ejecutar:
+
+.\celda.exe
+
+**Diagrama del diseño**
+
+A continuacion se presenta el diagrama que se tomo como referencia para aplicarle los cambios a nuestro codigo original sobre el diseño de prototipos y delegacion que se implementaron en el proyecto:
+
+
+![Diagrama de clases](diseno_prototipo.png)
+
