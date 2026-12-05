@@ -53,7 +53,15 @@ clonar(...) const: Crear una copia de un prototipo registrado en CeldaInspeccion
 - `ReporteTurno`: ¿qué sobrecargas implementaste (constructores y operadores) y cómo decide `operator==` que dos reportes son iguales?
 - `CamaraVision` o `Durometro`: ¿qué tuviste que hacer para que la celda pudiera usar tu clase sin modificarla?
 
-[Inserta aquí tu respuesta]
+CamaraVision o Durometro: ¿qué tuviste que hacer para que la celda pudiera usar tu clase sin modificarla?
+
+Para que CeldaInspeccion pudiera integrar InspectorDureza (el durómetro) sin modificar una sola línea de su código interno (cumpliendo el principio Abierto/Cerrado):
+
+Se heredó de Dispositivo e implementó toda su interfaz polimórfica (inspeccionar, descripcion y clonar).
+
+Se implementó un constructor de copia con nuevoId que realiza una copia profunda del std::unique_ptr<CriterioInspeccion> mediante otro.criterio_->clonar(), permitiendo que celda.crearDispositivo("InspectorDureza", "Z-01") funcionara de forma transparente con el mecanismo de prototipos existente en la celda.
+
+En main.cpp, únicamente fue necesario incluir "InspectorDureza.h", registrar el prototipo con celda.registrarPrototipo("InspectorDureza", ...) y crear/agregar la instancia "Z-01" a la celda.
 
 ## 3. Pruebas
 
