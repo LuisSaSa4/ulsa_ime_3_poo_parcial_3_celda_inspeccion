@@ -23,19 +23,29 @@ Durante el turno (celda.procesar(pieza)), CeldaInspeccion invoca polimórficamen
 
 **¿De qué clase o clases hereda tu clase y por qué?** (Si es `ReporteTurno`, explica por qué no hereda de `Dispositivo`.)
 
-[Inserta aquí tu respuesta]
+Hereda públicamente de Dispositivo (class InspectorDureza final : public Dispositivo). Hereda de Dispositivo porque representa una estación más dentro de la línea de inspección y debe cumplir con su interfaz polimórfica (inspeccionar(), descripcion() y clonar()), permitiendo que CeldaInspeccion la almacene, clone desde prototipos y ejecute sus inspecciones de manera uniforme junto con el resto de sensores, sin saber que tipo es en concreto.
 
 **Atributos propios de tu clase y para qué sirve cada uno:**
-
+std::unique_ptr<CriterioInspeccion> criterio_: Puntero inteligente que encapsula y gestiona la memoria de la estrategia o regla de evaluación de dureza (CriterioDureza). Permite separar la lógica de evaluación de la estructura del dispositivo (principio de responsabilidad única y composición) y facilita duplicar el criterio de forma segura al clonar el dispositivo (otro.criterio_->clonar()).
 [Inserta aquí tu respuesta]
 
 **Métodos que sobrescribes con `override` y cómo implementaste la regla de inspección:**
 
-[Inserta aquí tu respuesta]
+bool inspeccionar(const Pieza& pieza) const override: Implementa la regla delegando la evaluación al criterio polimórfico mediante return criterio_->evaluar(pieza);, desacoplando la validación numérica de la clase InspectorDureza.
+
+const std::string& descripcion() const override: Devuelve una referencia constante a una cadena estática ("Inspector de dureza") para identificar el tipo de dispositivo en reportes o bitácoras sin crear copias innecesarias en memoria.
+
+std::unique_ptr<Dispositivo> clonar(const std::string& nuevoId) const override: Implementa el patrón Prototipo retornando std::make_unique<InspectorDureza>(*this, nuevoId), lo que invoca al constructor de copia con nuevo ID y clona profundamente tanto al dispositivo como a su criterio_.
 
 **¿Qué métodos de tu clase son `const` y por qué?**
 
-[Inserta aquí tu respuesta]
+Los tres métodos sobrescritos (inspeccionar, descripcion y clonar) son const:
+
+inspeccionar(...) const: Evaluar si una pieza cumple con la dureza es una operación de solo lectura; no debe alterar el estado interno ni la configuración del instrumento de medición. Además, permite inspeccionar piezas desde referencias constantes a Dispositivo.
+
+descripcion() const: Solo consulta y retorna el nombre descriptivo del dispositivo sin modificar atributos.
+
+clonar(...) const: Crear una copia de un prototipo registrado en CeldaInspeccion no debe modificar al prototipo original (PROTOTIPO-Z), garantizando que pueda reutilizarse intacto para fabricar múltiples instancias.
 
 **Lo particular de tu clase.** Responde solo lo que corresponda a tu clase:
 - `Bascula` o `CalibradorLaser`: ¿cómo modelaste el desfase y qué hace `calibrar()`?
