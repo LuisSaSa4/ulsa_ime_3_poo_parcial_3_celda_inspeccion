@@ -9,12 +9,15 @@
 ## 1. Propósito
 
 **¿Qué representa tu clase y qué revisa o registra de cada pieza?**
-
-[Inserta aquí tu respuesta]
+InspectorDureza representa un dispositivo de control de calidad industrial (durómetro) encargado de evaluar la dureza mecánica de las piezas manufacturadas en la línea de producción. Para cada Pieza que recibe, delega la evaluación a su objeto de criterio interno (criterio_) para verificar si la dureza de la pieza cumple con los parámetros de tolerancia establecidos, devolviendo un resultado booleano (true si aprueba, false si presenta defecto de dureza) que la celda registra en las estadísticas del turno.
 
 **¿Quién usa tu clase y para qué?**
 
-[Inserta aquí tu respuesta]
+La utiliza principalmente la clase CeldaInspeccion (y el programa principal main.cpp durante la configuración de la línea):
+
+En main.cpp, se registra un prototipo ("PROTOTIPO-Z") en CeldaInspeccion y luego se instancian dispositivos operativos (como "Z-01") mediante el patrón Prototipo (clonar()).
+
+Durante el turno (celda.procesar(pieza)), CeldaInspeccion invoca polimórficamente a inspeccionar() sobre todos los dispositivos registrados —incluido InspectorDureza— para determinar si cada pieza aprueba la estación de dureza y contabilizar los fallos por dispositivo en el ReporteTurno.
 
 ## 2. Decisiones de diseño
 
