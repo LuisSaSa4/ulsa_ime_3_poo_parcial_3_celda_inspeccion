@@ -72,3 +72,35 @@ Mientras realizaba mi maquina tuve varias dudas, como por ejemplo no sabia como 
 Al principio tuve algunos problemas al compilar el proyecto ya que faltaban algunos métodos en las clases principales y tambein tuve un problema con el uso de dynamic_cast, para poder solucionarlo revisé los errores que mostraba el compilador y fui haciendo los cambios necesarios poco a poco. Después volví a compilar el programa para comprobar que todo funcionara correctamente y que mi clase SensorTemperatura se integrara bien con las demas que crearon mis compeñeros.
 
 Otro problema que tuve que solucionar y con lo que mas batalle fue que los métodos de mi clase estuvieran declarados correctamente y coincidieran con los de Dispositivo, especialmente inspeccionar y descripcion. Para corregirlo revisé los archivos  .h y .cpp y comprobé que las declaraciones y las implementaciones fueran iguales. Después compilé otra vez para revisar que ya no hubieran problemas.
+
+# 5. Modificaciones del proyecto semestral: Prototipos y Delegación
+
+**¿Cómo implementaste el patrón Prototipo en tu clase?**
+
+En la versión semestral agregué el método clonar(), que permite crear una copia de un objeto SensorTemperatura utilizando un nuevo identificador.
+
+Para realizarlo implementé un constructor de copia que recibe otro sensor y el nuevo identificador. Después, el método clonar() utiliza std::make_unique para crear y devolver una nueva instancia.
+
+Esto permite que CatalogoPrototipos pueda utilizar un sensor previamente registrado para crear nuevos dispositivos sin tener que construirlos manualmente desde cero.
+
+**¿Qué responsabilidad delega tu clase y a qué objeto?**
+
+La clase SensorTemperatura delega la evaluación de la temperatura al objeto CriterioTemperatura, mediante un atributo llamado criterio_, declarado como std::unique_ptr<CriterioInspeccion>.
+
+El método inspeccionar() ya no contiene directamente la condición del rango de temperatura, sino que llama al método evaluar() del criterio asociado.
+
+De esta manera, el sensor se encarga de realizar la inspección mediante su criterio, mientras que CriterioTemperatura contiene la lógica que determina si la temperatura de la pieza cumple con el rango permitido.
+
+**¿Por qué decidiste utilizar la delegación?**
+
+Utilicé la delegación para separar la responsabilidad del dispositivo de la lógica que determina si una pieza cumple con las condiciones de temperatura.
+
+Esto permite mantener el código más organizado, facilita el mantenimiento y evita que la lógica de evaluación esté escrita directamente dentro de cada dispositivo.
+
+**¿Cómo realizaste la copia del criterio al clonar el sensor?**
+
+En el constructor de copia utilicé el método clonar() del criterio original para crear una copia independiente.
+
+Esto es importante porque cada sensor creado debe tener su propio objeto de criterio, evitando que varios dispositivos compartan accidentalmente el mismo objeto.
+
+Así, tanto el sensor como su criterio se copian correctamente al crear una nueva instancia.
