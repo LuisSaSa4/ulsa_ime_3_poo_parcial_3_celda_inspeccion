@@ -73,9 +73,9 @@ Al principio tuve algunos problemas al compilar el proyecto ya que faltaban algu
 
 Otro problema que tuve que solucionar y con lo que mas batalle fue que los métodos de mi clase estuvieran declarados correctamente y coincidieran con los de Dispositivo, especialmente inspeccionar y descripcion. Para corregirlo revisé los archivos  .h y .cpp y comprobé que las declaraciones y las implementaciones fueran iguales. Después compilé otra vez para revisar que ya no hubieran problemas.
 
-# 5. Modificaciones del proyecto semestral: Prototipos y Delegación
+## 5. Modificaciones del proyecto semestral:
 
-**¿Cómo implementaste el patrón Prototipo en tu clase?**
+**¿Cómo se implementasto el patrón de Prototipo en la clase?**
 
 En la versión semestral agregué el método clonar(), que permite crear una copia de un objeto SensorTemperatura utilizando un nuevo identificador.
 
@@ -83,7 +83,7 @@ Para realizarlo implementé un constructor de copia que recibe otro sensor y el 
 
 Esto permite que CatalogoPrototipos pueda utilizar un sensor previamente registrado para crear nuevos dispositivos sin tener que construirlos manualmente desde cero.
 
-**¿Qué responsabilidad delega tu clase y a qué objeto?**
+**¿Qué responsabilidad delega la clase y a qué objeto?**
 
 La clase SensorTemperatura delega la evaluación de la temperatura al objeto CriterioTemperatura, mediante un atributo llamado criterio_, declarado como std::unique_ptr<CriterioInspeccion>.
 
@@ -101,6 +101,4 @@ Esto permite mantener el código más organizado, facilita el mantenimiento y ev
 
 En el constructor de copia utilicé el método clonar() del criterio original para crear una copia independiente.
 
-Esto es importante porque cada sensor creado debe tener su propio objeto de criterio, evitando que varios dispositivos compartan accidentalmente el mismo objeto.
-
-Así, tanto el sensor como su criterio se copian correctamente al crear una nueva instancia.
+Esto es importante porque cada sensor creado debe tener su propio objeto de criterio, evitando que varios dispositivos compartan accidentalmente el mismo objeto. Así, tanto el sensor como su criterio se copian correctamente al crear una nueva instancia.
