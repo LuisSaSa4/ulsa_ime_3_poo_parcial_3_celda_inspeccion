@@ -67,7 +67,9 @@ En main.cpp, únicamente fue necesario incluir "InspectorDureza.h", registrar el
 
 **¿Cómo comprobaste que tu clase funciona? ¿Qué piezas del turno te sirvieron para verificarla?**
 
-[Inserta aquí tu respuesta]
+Se comprobó integrando InspectorDureza en el flujo completo de main.cpp mediante el registro de "PROTOTIPO-Z" y la creación de la instancia operativa "Z-01", ejecutando celda.procesar(pieza) sobre todo el lote devuelto por piezasDelTurno().
+
+La verificación se realizó comparando el ReporteTurno generado automáticamente por la celda (celda.reporte()) contra el objeto ReporteTurno esperado mediante operator==. Específicamente, del total de 11 piezas del turno, se verificó que el dispositivo "Z-01" detectara y registrara exactamente 8 piezas rechazadas por dureza
 
 ## 4. Bitácora
 
