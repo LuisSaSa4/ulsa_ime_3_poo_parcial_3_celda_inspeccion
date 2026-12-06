@@ -14,9 +14,9 @@ namespace calidad {
 
 class CeldaInspeccion {
 private:
-    std::vector<Dispositivo*> dispositivos_;  // agregación
-    ReporteTurno reporte_;                    // composición
-    CatalogoPrototipos catalogo_;             // catálogo de prototipos
+    std::vector<Dispositivo*> dispositivos_;  
+    ReporteTurno reporte_;                    
+    CatalogoPrototipos catalogo_;             
 
 public:
     void agregarDispositivo(Dispositivo* d);

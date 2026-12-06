@@ -11,17 +11,8 @@ CalibradorLaser::CalibradorLaser(const CalibradorLaser& otro,const std::string& 
 
 bool CalibradorLaser::inspeccionar(const Pieza& pieza) const
 {
-    Pieza piezaMedida(
-        pieza.id(),
-        pieza.peso(),
-        pieza.largo() + desfase_,
-        pieza.temperatura(),
-        pieza.defectos(),
-        pieza.dureza(),
-        pieza.poder()
-    );
-
-    return criterio_->evaluar(piezaMedida);
+Pieza piezaMedida(pieza.id(),pieza.peso(),pieza.largo() + desfase_,pieza.temperatura(),pieza.defectos(),pieza.dureza(),pieza.poder() );
+return criterio_->evaluar(piezaMedida);
 }
 
 const std::string& CalibradorLaser::descripcion() const{

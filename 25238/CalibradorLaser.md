@@ -10,11 +10,11 @@
 
 **¿Qué representa tu clase y qué revisa o registra de cada pieza?**
 
-un aparato que permite hacer mediciones precisas sin siquiera tocar la pieza y revisa el largo de la pieza se encuentre entre 49.5 y 50.5
+Un aparato que simula un calibrador laser en un sistema de control. en el que evalua la pieza dependiendo de lo que criteri
 
 **¿Quién usa tu clase y para qué?**
 
-la clase celda de inspeccion porq que esta utiliza todos los dispositivos para asi verificar que la pieza contenga las especificaciones definidas
+la clase celda de inspeccion porqe que esta utiliza todos los dispositivos para asi verificar que la pieza contenga las especificaciones definidas junto con las clases de datosTurno y reporteTurno y en su clonacion para obtener copias de la maquina que tengan una identificacion distinta a la original
 
 ## 2. Decisiones de diseño
 
