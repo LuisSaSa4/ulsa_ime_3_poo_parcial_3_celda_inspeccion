@@ -1,43 +1,39 @@
-# Documentación de la clase: [Inserta aquí el nombre de tu clase]
+# Documentación de la clase: CamaraVision
 
 > Copia este archivo como `docs/<matrícula>/<Clase>.md` (por ejemplo, `docs/0123456/Bascula.md`) y llena tu copia. No modifiques la plantilla.
 
-**Documentación elaborada por:** [Inserta aquí tu nombre]
+**Documentación elaborada por:** Yurik David Alarcon Gtz.
 **Matrícula:** 25292
 **Integrante:** yurik david alarcon gtz.
 ## 1. Propósito
 
 **¿Qué representa tu clase y qué revisa o registra de cada pieza?**
 
-Representa un sistema de inspección óptica industrial dentro de la línea de producción. Su función principal es analizar visualmente las características físicas y superficiales de cada pieza (como integridad estructural, ausencia de grietas, defectos de acabado, o presencia y correcta posición de componentes) a partir de los parámetros visuales registrados en la pieza, determinando si cumple con los estándares de calidad establecidos o si debe ser rechazada
+Representa una cámara de visión (`calidad::CamaraVision`) dentro del sistema de control de calidad. Evalúa cada `Pieza` recibida delegando la regla de revisión a su criterio de inspección asignado (`CriterioInspeccion`, por defecto `CriterioDefectos`), determinando si la pieza supera la inspección (`true`) o no (`false`).
 
 **¿Quién usa tu clase y para qué?**
 
-Representa un sistema de inspección óptica industrial dentro de la línea de producción. Su función principal es analizar visualmente las características físicas y superficiales de cada pieza (como integridad estructural, ausencia de grietas, defectos de acabado, o presencia y correcta posición de componentes) a partir de los parámetros visuales registrados en la pieza, determinando si cumple con los estándares de calidad establecidos o si debe ser rechazada
+La utiliza la celda de inspección y los componentes del turno/reporte que trabajan con `Dispositivo` (incluyendo clonación con un nuevo identificador), para inspeccionar piezas de forma polimórfica y obtener copias con un ID distinto sin duplicar la lógica de evaluación dentro de la clase.
 
 ## 2. Decisiones de diseño
 
 **¿De qué clase o clases hereda tu clase y por qué?** (Si es `ReporteTurno`, explica por qué no hereda de `Dispositivo`.)
 
-Hereda públicamente de la clase base abstracta Dispositivo (o DispositivoInspeccion). Esto permite que CamaraVision forme parte de la jerarquía polimórfica del sistema y sea tratada de manera uniforme junto con otros equipos (como básculas o sensores) mediante punteros o referencias a la clase base, sin que la celda de inspección necesite conocer los detalles internos de su funcionamiento óptico.
+Hereda públicamente de `Dispositivo` dentro del `namespace calidad` y se marca como `final`. Hereda de `Dispositivo` para comportarse polimórficamente como un equipo de inspección más, y se marca `final` para evitar que se derive otra subclase por debajo de `CamaraVision`.
 
 **Atributos propios de tu clase y para qué sirve cada uno:**
 
-resolucionMP (o resolucion / umbralConfianza): Almacena la capacidad óptica o el porcentaje mínimo de nitidez/confianza requerido para que una captura sea válida y confiable durante el análisis.
-
-iluminacionActiva (o intensidadLuz): Indica si el sistema de iluminación auxiliar está encendido o calibrado para evitar falsos negativos por sombras o reflejos.
-
-piezasAnalizadas / defectosDetectados: Contadores internos que llevan el registro estadístico de las inspecciones visuales realizadas y las fallas encontradas durante la operación.
+- `std::unique_ptr<CriterioInspeccion> criterio_`: Almacena de forma exclusiva el criterio de inspección encargado de evaluar cada pieza (se inicializa con `std::make_unique<CriterioDefectos>()` en el constructor principal y se clona con `otra.criterio_->clonar()` al construir una copia con nuevo ID).
 
 **Métodos que sobrescribes con `override` y cómo implementaste la regla de inspección:**
 
-inspeccionar(const Pieza& pieza) (o el método virtual puro equivalente de Dispositivo): Evalúa si la pieza pasa el control de calidad visual. La regla de inspección verifica primero que la cámara tenga condiciones adecuadas de operación (por ejemplo, iluminación activa o resolución mínima) y luego comprueba los atributos visuales de la pieza (que no presente defectos superficiales/grietas y que su nivel de acabado o integridad supere el umbral permitido). Si cumple ambas condiciones, aprueba la pieza; de lo contrario, registra el fallo y retorna false (o el estado de rechazo).
-
-obtenerInfo() / mostrarEstado(): Sobrescribe el método de descripción para devolver los datos específicos de la cámara (identificador, resolución y estado de iluminación).
+- `bool inspeccionar(const Pieza& pieza) const override`: Implementa la inspección delegando directamente en `criterio_->evaluar(pieza)` y retornando el resultado booleano del criterio.
+- `const std::string& descripcion() const override`: Devuelve la etiqueta estática `"Camara de vision"`.
+- `std::unique_ptr<Dispositivo> clonar(const std::string& nuevoId) const override`: Crea y devuelve un `std::unique_ptr<Dispositivo>` mediante `std::make_unique<CamaraVision>(*this, nuevoId)`.
 
 **¿Qué métodos de tu clase son `const` y por qué?**
 
-Son const todos los métodos de consulta (getters como getResolucion(), isIluminacionActiva(), getPiezasAnalizadas()) y los métodos de visualización o reporte de estado (mostrarEstado() / obtenerResumen()), ya que únicamente leen los atributos del objeto para informar al exterior sin modificar el estado interno de la cámara. (Si inspeccionar tampoco altera atributos de la instancia o usa miembros mutable, también se marca como const para garantizar seguridad de lectura).
+`inspeccionar`, `descripcion` y `clonar` están marcados como `const` porque solo consultan el estado de la cámara y su criterio o generan una copia nueva (`clonar`) sin modificar los datos del objeto actual. Asimismo, el constructor `CamaraVision(const CamaraVision& otra, const std::string& nuevoId)` recibe `otra` como `const` para leerla y clonar su criterio de forma segura.
 
 **Lo particular de tu clase.** Responde solo lo que corresponda a tu clase:
 - `Bascula` o `CalibradorLaser`: ¿cómo modelaste el desfase y qué hace `calibrar()`?
@@ -45,32 +41,50 @@ Son const todos los métodos de consulta (getters como getResolucion(), isIlumin
 - `ReporteTurno`: ¿qué sobrecargas implementaste (constructores y operadores) y cómo decide `operator==` que dos reportes son iguales?
 - `CamaraVision` o `Durometro`: ¿qué tuviste que hacer para que la celda pudiera usar tu clase sin modificarla?
 
-CamaraVision o Durometro: ¿qué tuviste que hacer para que la celda pudiera usar tu clase sin modificarla?
-
-Para que la celda de inspección pudiera integrar CamaraVision sin alterar su código fuente (cumpliendo con el principio Abierto/Cerrado), se aplicó el patrón de diseño Adapter (o polimorfismo estricto mediante la interfaz Dispositivo). Se encapsuló la lógica específica del análisis de visión artificial (que originalmente podía tener métodos o firmas propias como capturarImagen() o analizarSuperficie()) dentro de la interfaz estándar heredada de Dispositivo (inspeccionar()). De este modo, la celda simplemente recibe un Dispositivo* y ejecuta el método genérico sin acoplarse a la implementación particular de la cámara.
+Para que la celda pudiera usar `CamaraVision` sin modificarla, se implementó la interfaz heredada de `Dispositivo` (`inspeccionar`, `descripcion` y `clonar`) y se encapsuló la evaluación de la pieza dentro de `CriterioInspeccion` (`criterio_`). En cuanto a clonación, prototipos, modelos y delegación: `clonar(nuevoId)` clona la cámara con un nuevo ID usando `std::unique_ptr<Dispositivo>`, y el constructor con `nuevoId` delega la copia del criterio a `otra.criterio_->clonar()`, mientras que `inspeccionar` delega la evaluación de la pieza (`Pieza`) a `criterio_->evaluar(pieza)`.
 
 ## 3. Pruebas
 
 **¿Cómo comprobaste que tu clase funciona? ¿Qué piezas del turno te sirvieron para verificarla?**
 
-Se realizaron pruebas unitarias e integración dentro de la simulación del turno instanciando objetos de CamaraVision tanto de forma directa como mediante punteros polimórficos de tipo Dispositivo*. Se utilizaron piezas de prueba del lote del turno con distintos escenarios:
-
-Pieza en buen estado (nominal): Sin defectos superficiales y con parámetros dentro de tolerancia, verificando que la cámara la aprobara correctamente.
-
-Pieza con defecto superficial / grieta: Para comprobar que la regla de inspección detectara la anomalía y la rechazara.
-
-Prueba de condiciones de cámara (ej. iluminación apagada o baja confianza): Para verificar que el dispositivo manejara adecuadamente los casos límite antes de emitir un diagnóstico.
+Se comprobó el funcionamiento de `CamaraVision` probando `inspeccionar` con piezas del turno que cumplen los requisitos y piezas con defectos para verificar el resultado de `CriterioDefectos`, revisando `descripcion()` y probando `clonar(nuevoId)` para confirmar que se genera un nuevo `Dispositivo` con el identificador indicado y su propia copia clonada del criterio.
 
 ## 4. Bitácora
 
 **Dudas que tuviste y cómo las resolviste:**
 
-Integración con la celda sin modificarla: Al inicio surgió la duda de cómo conectar métodos específicos del análisis de imagen con el flujo general de la celda. Se resolvió revisando los métodos virtuales de la clase base Dispositivo y adaptando la lógica de visión dentro de la sobrescritura con override.
-
-Uso de const y paso de parámetros: Hubo dudas sobre cómo recibir el objeto Pieza sin generar copias innecesarias ni permitir modificaciones accidentales; se resolvió pasándolo por referencia constante (const Pieza&).
+- Cómo copiar el criterio al crear una cámara con un nuevo ID usando `std::unique_ptr`: se resolvió llamando a `otra.criterio_->clonar()` en el constructor `CamaraVision(const CamaraVision& otra, const std::string& nuevoId)`.
+- Cómo separar la regla de inspección de la clase de dispositivo: se resolvió delegando la evaluación a `CriterioInspeccion` mediante `criterio_->evaluar(pieza)`.
 
 **Errores que encontraste y cómo los corregiste:**
 
-Firma incompatible en el método sobrescrito: El compilador marcó un error con la palabra clave override porque faltaba el calificador const al final de la firma del método en CamaraVision.h respecto a Dispositivo.h. Se corrigió igualando exactamente la firma en ambos archivos (.h y .cpp).
+- Mantener la compatibilidad de firmas y propiedad de memoria en la jerarquía (`Dispositivo` y `CriterioInspeccion`): se alinearon las firmas `const override` con la clase base y se gestionó la memoria dinámica con `std::unique_ptr` para evitar copias inválidas o fugas.
 
-Inclusión de encabezados (dependencias): Se presentaron errores de referencia indefinida al enlazar la clase con Pieza y Dispositivo; se solucionó agregando las directivas #include correspondientes y guardas de inclusión (#pragma once / #ifndef).
+## 5. Modificaciones del proyecto semestral:
+
+**¿Cómo se clona la nueva versión?**
+
+En la versión semestral agregué el método `clonar()`, que permite crear una copia de un objeto `CamaraVision` utilizando un nuevo identificador (`nuevoId`).
+
+Para realizarlo implementé un constructor de copia que recibe otra cámara y el nuevo identificador (`CamaraVision(const CamaraVision& otra, const std::string& nuevoId)`). Después, el método `clonar()` utiliza `std::make_unique<CamaraVision>(*this, nuevoId)` para crear y devolver una nueva instancia como `std::unique_ptr<Dispositivo>`.
+
+Esto permite que el catálogo o flujo de prototipos pueda utilizar una cámara previamente configurada para crear nuevos dispositivos con un nuevo ID sin tener que construirlos manualmente desde cero.
+
+En el constructor de copia con nuevo identificador utilicé el método `clonar()` del criterio original (`otra.criterio_->clonar()`) para crear una copia independiente.
+
+Esto es importante porque cada cámara clonada debe tener su propio objeto de criterio gestionado por `std::unique_ptr`, evitando que distintas instancias compartan o transfieran por error el mismo criterio. Así, tanto `CamaraVision` (con su nuevo ID) como su criterio se copian correctamente al crear una nueva instancia.
+
+**¿Qué delega?**
+
+La clase `CamaraVision` delega la evaluación visual de la pieza al objeto de criterio asociado (`CriterioInspeccion`, inicializado por defecto como `CriterioDefectos`), mediante un atributo llamado `criterio_`, declarado como `std::unique_ptr<CriterioInspeccion>`.
+
+El método `inspeccionar()` ya no contiene directamente la regla de revisión de la pieza, sino que llama al método `evaluar(pieza)` del criterio asociado.
+
+De esta manera, la cámara se encarga de exponer la interfaz de inspección como `Dispositivo` y delegar la revisión, mientras que el criterio contiene la lógica que determina si la pieza cumple con los estándares.
+
+**¿Por qué?**
+
+Utilicé la delegación para separar la responsabilidad del dispositivo (`CamaraVision`) de la regla que determina si una pieza pasa la inspección.
+
+Esto permite mantener el código más organizado y desacoplado, facilita el mantenimiento y evita que la lógica de evaluación quede fija o mezclada directamente dentro de la clase de la cámara.
+
