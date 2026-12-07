@@ -26,7 +26,7 @@ Calibrable: el dispositivo preenta un desfase que necesita ser corregido
 
 **Atributos propios de tu clase y para qué sirve cada uno:**
 
-double getDesfase() const; devuelve el valor del desfase
+std::unique_ptr<CriterioInspeccion> criterio_; almacena el criterio que debe utilizar para identificar defectois
 
 **Métodos que sobrescribes con `override` y cómo implementaste la regla de inspección:**
 
@@ -36,6 +36,8 @@ const std::string& descripcion() const override; devuelve el nombre de la maquin
 
 bool calibrar() override; elimina el desfase presente en la maquina
 
+std::unique_ptr<Dispositivo> clonar(const std::string& nuevoId) const override; genera un clon de la maquina
+
 
 **¿Qué métodos de tu clase son `const` y por qué?**
 
@@ -43,6 +45,7 @@ bool inspeccionar(const Pieza& pieza) const override;  el verdadero o falso que 
 
 const std::string& descripcion() const override; no se puede cambiar el nombre de la maquina
 
+std::unique_ptr<Dispositivo> clonar(const std::string& nuevoId) const override; los clones siempre deben, en si, tener las mismas funciones que el prototipo
 
 **Lo particular de tu clase.** Responde solo lo que corresponda a tu clase:
 - `Bascula` o `CalibradorLaser`: ¿cómo modelaste el desfase y qué hace `calibrar()`?
@@ -50,7 +53,7 @@ const std::string& descripcion() const override; no se puede cambiar el nombre d
 - `ReporteTurno`: ¿qué sobrecargas implementaste (constructores y operadores) y cómo decide `operator==` que dos reportes son iguales?
 - `CamaraVision` o `Durometro`: ¿qué tuviste que hacer para que la celda pudiera usar tu clase sin modificarla?
 
-el desfase es una variable privada que no se puede modificar al menos que lo haga la funcion, calibrar() arregla el desfase y devuelve true cuando lo haga
+el desfase es una variable privada que no se puede modificar al menos que lo haga la funcion, calibrar() arregla el desfase y devuelve true cuando lo haga, luego a traves del uo de delegacion de Criterios de inspeccion obtiene std::make_unique<CriterioLongitud>() almacenado en una mariable criterio_, la cual utiliza para asi realizar la inspeccion 
 
 ## 3. Pruebas
 
@@ -65,8 +68,25 @@ Pieza P-03::Dispositivo L-01 (Calibrador Laser): Aceptada  (largo de 50.1)
 
 **Dudas que tuviste y cómo las resolviste:**
 
-[Inserta aquí tu respuesta]
+EN donde implementar la delegacion?
+crear un nuevo archivo que se encargue de eso
 
 **Errores que encontraste y cómo los corregiste:**
 
 [Inserta aquí tu respuesta]
+
+## 5. Modificaciones del proyecto semestral:
+
+**¿Cómo se implementasto el patrón de Prototipo en la clase?**
+
+a traves del std::unique_ptr<Dispositivo> clonar(const std::string& nuevoId) const override, el cual crea una copia del dispositivo con un ID distinto al original (esta funcion puede devolver la nueva instancia), todo esto utilizando un constructor nuevo para almacenar la copia
+
+**¿Qué responsabilidad delega la clase y a qué objeto?**
+
+delega la evaluacion de longitud, de la clase CriterioInspeccion a traves de std::make_unique<CriterioLongitud>(), cambiando la forma en que inspeccion realiza la deteccion, ya no lo realiza de forma directa, sino, se realiza a traves de criterioInspeccion
+
+**¿Por qué decidiste utilizar la delegación?**
+para "deslindar" a la propia maquina de hacer el trabajo, ademas de mantener un mejor orden
+
+**¿Por que?**
+facilitar el encapsulamiento, mantener un mayor orden en el codigo y declarar funciones antes de implementar para facilitar verificarlas
